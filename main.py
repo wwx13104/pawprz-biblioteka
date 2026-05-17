@@ -78,9 +78,6 @@ class Librarian(User):
         super().__init__(login, password, "librarian")
 
 
-# ==========================
-# LIBRARY
-# ==========================
 class Library:
     def __init__(self):
         self._books = []
@@ -96,9 +93,7 @@ class Library:
     def find_user(self, login):
         return next((u for u in self._users if u.login == login), None)
 
-    # --------------------------
-    # KSIĄŻKI
-    # --------------------------
+
     def list_books(self):
         list(map(lambda x: print(f"{x[0]}. {x[1]}"), enumerate(self._books)))
 
@@ -123,9 +118,7 @@ class Library:
 
         return "Już zarezerwowano"
 
-    # --------------------------
-    # FILTER
-    # --------------------------
+
     def filter_books(self, phrase="", available_only=False):
         result = filter(
             lambda b: phrase.lower() in b.title.lower()
@@ -138,9 +131,7 @@ class Library:
 
         return list(result)
 
-    # --------------------------
-    # SORT
-    # --------------------------
+
     def sort_books(self, key):
         keys = {
             "title": lambda b: b.title.lower(),
@@ -149,15 +140,11 @@ class Library:
         }
         return sorted(self._books, key=keys.get(key, lambda b: b.title))
 
-    # --------------------------
-    # HOF
-    # --------------------------
+
     def display_books(self, predicate):
         list(map(print, filter(predicate, self._books)))
 
-    # --------------------------
-    # STATYSTYKI (NAPRAWIONE)
-    # --------------------------
+
     def most_popular_book(self):
         if not self._books:
             return None
@@ -187,9 +174,7 @@ class Library:
         list(map(print, borrowings))
 
 
-# ==========================
-# SAFE INPUT
-# ==========================
+
 def safe_int(prompt):
     try:
         return int(input(prompt))
@@ -198,9 +183,6 @@ def safe_int(prompt):
         return None
 
 
-# ==========================
-# MENUS
-# ==========================
 def reader_menu(user):
     while True:
         print("\n1. Katalog")
@@ -284,9 +266,7 @@ def librarian_menu(user):
             print("❌ Zły wybór")
 
 
-# ==========================
-# INIT
-# ==========================
+
 library = Library()
 
 library.add_book(Book("Wiedźmin", "Sapkowski", 3))
